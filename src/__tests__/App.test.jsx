@@ -56,7 +56,7 @@ describe("Coffee R Us Storefront", () => {
 
     expect(await screen.findByText("House Blend")).toBeInTheDocument();
     expect(screen.getByText("Origin: Vietnam")).toBeInTheDocument();
-    expect(screen.getByText("$12.00")).toBeInTheDocument();
+    expect(screen.getByText("Ksh 12.00")).toBeInTheDocument();
   });
 });
 
@@ -111,7 +111,7 @@ describe("Admin Portal CRUD", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => {
-      expect(screen.getByText("Colombia — $11.50")).toBeInTheDocument();
+      expect(screen.getByText("Colombia — Ksh 11.50")).toBeInTheDocument();
     });
 
     // Delete first item

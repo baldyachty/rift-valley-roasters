@@ -35,7 +35,7 @@ function CoffeeDetail() {
         <h2>{coffee.name}</h2>
         <p className="coffee-desc">{coffee.description}</p>
         <p className="coffee-origin">Origin: {coffee.origin}</p>
-        <p className="coffee-price">${Number(coffee.price).toFixed(2)}</p>
+        <p className="coffee-price">Ksh {Number(coffee.price).toFixed(2)}</p>
         <Link to="/shop" className="back-link">
           Back to Shop
         </Link>

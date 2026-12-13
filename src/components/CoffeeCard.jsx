@@ -9,7 +9,7 @@ function CoffeeCard({ coffee }) {
       <h3>{name}</h3>
       <p className="coffee-desc">{description}</p>
       <p className="coffee-origin">{origin}</p>
-      <p className="coffee-price">${Number(price).toFixed(2)}</p>
+      <p className="coffee-price">Ksh {Number(price).toFixed(2)}</p>
       <Link to={`/shop/${id}`} className="card-link">
         View Details
       </Link>

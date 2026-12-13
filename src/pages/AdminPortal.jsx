@@ -129,7 +129,7 @@ function AdminPortal() {
               id={`${formId}-price`}
               type="number"
               step="0.01"
-              placeholder="12.00"
+              placeholder="1200"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
             />
@@ -192,7 +192,7 @@ function AdminPortal() {
                   <div className="inventory-info">
                     <strong>{coffee.name}</strong>
                     <span>
-                      {coffee.origin} — ${Number(coffee.price).toFixed(2)}
+                      {coffee.origin} — Ksh {Number(coffee.price).toFixed(2)}
                     </span>
                     <small>{coffee.description}</small>
                   </div>
