@@ -1,6 +1,26 @@
 import { useEffect, useState } from "react";
+import seedData from "../../db.json";
 
 const BASE_URL = "http://localhost:6001";
+const STORAGE_KEY = "coffee_r_us_data";
+
+function getLocalCoffees() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch {
+    // Ignore storage errors and fall back to seed data
+  }
+  return seedData.coffee;
+}
+
+function saveLocalCoffees(items) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 // Custom hook to handle fetching store info and full CRUD for coffee items
 export function useCoffeeData() {
@@ -8,6 +28,7 @@ export function useCoffeeData() {
   const [storeInfo, setStoreInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [useLocalFallback, setUseLocalFallback] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -30,11 +51,16 @@ export function useCoffeeData() {
         if (!ignore) {
           setStoreInfo(storeData[0] || null);
           setCoffees(coffeeData);
+          setUseLocalFallback(false);
           setError("");
         }
-      } catch (err) {
+      } catch {
+        // Fall back to seeded local data when json-server is not running (e.g. hosted static deploy)
         if (!ignore) {
-          setError(err.message || "Something went wrong");
+          setStoreInfo(seedData.store_info[0] || null);
+          setCoffees(getLocalCoffees());
+          setUseLocalFallback(true);
+          setError("");
         }
       } finally {
         if (!ignore) {
@@ -51,6 +77,16 @@ export function useCoffeeData() {
 
   // Create a new coffee item
   async function addCoffee(newCoffee) {
+    if (useLocalFallback) {
+      const created = { id: String(Date.now()), ...newCoffee };
+      setCoffees((prev) => {
+        const next = [...prev, created];
+        saveLocalCoffees(next);
+        return next;
+      });
+      return created;
+    }
+
     const res = await fetch(`${BASE_URL}/coffee`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -64,6 +100,22 @@ export function useCoffeeData() {
 
   // Update an existing coffee item by id
   async function updateCoffee(id, updates) {
+    if (useLocalFallback) {
+      let updatedItem = null;
+      setCoffees((prev) => {
+        const next = prev.map((item) => {
+          if (item.id === id) {
+            updatedItem = { ...item, ...updates };
+            return updatedItem;
+          }
+          return item;
+        });
+        saveLocalCoffees(next);
+        return next;
+      });
+      return updatedItem;
+    }
+
     const res = await fetch(`${BASE_URL}/coffee/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -79,6 +131,15 @@ export function useCoffeeData() {
 
   // Remove a coffee item by id
   async function deleteCoffee(id) {
+    if (useLocalFallback) {
+      setCoffees((prev) => {
+        const next = prev.filter((item) => item.id !== id);
+        saveLocalCoffees(next);
+        return next;
+      });
+      return;
+    }
+
     const res = await fetch(`${BASE_URL}/coffee/${id}`, {
       method: "DELETE",
     });
