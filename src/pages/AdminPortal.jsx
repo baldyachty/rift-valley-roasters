@@ -114,7 +114,7 @@ function AdminPortal() {
             <input
               id={`${formId}-origin`}
               type="text"
-              placeholder="Colombia"
+              placeholder="Nyeri"
               value={origin}
               onChange={(e) => setOrigin(e.target.value)}
             />

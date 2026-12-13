@@ -8,11 +8,11 @@ function Home() {
   return (
     <section className="home-hero">
       <div className="hero-content">
-        <h1>{storeInfo ? storeInfo.name : "Coffee R Us"}</h1>
+        <h1>{storeInfo ? storeInfo.name : "Rift Valley Roasters"}</h1>
         <p className="hero-tagline">
           {storeInfo
             ? storeInfo.description
-            : "The go to store for your coffee needs"}
+            : "Bold, bright Kenyan coffee from farm to cup."}
         </p>
         {storeInfo?.phone_number && (
           <p className="hero-phone">Call us: {storeInfo.phone_number}</p>

@@ -1,6 +1,6 @@
-# Coffee R Us
+# Rift Valley Roasters
 
-A React e-commerce storefront and admin portal built with Vite, React Router, and `json-server`.
+A React e-commerce storefront and admin portal for a Kenyan specialty coffee roastery, built with Vite, React Router, and `json-server`.
 
 ## Features
 

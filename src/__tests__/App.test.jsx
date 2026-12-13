@@ -12,18 +12,18 @@ function renderApp(initialEntries = ["/"]) {
   );
 }
 
-describe("Coffee R Us Storefront", () => {
+describe("Rift Valley Roasters Storefront", () => {
   test("renders Home page with store info and navigates between routes", async () => {
     setupFetchMock();
     renderApp(["/"]);
 
-    expect(await screen.findByText("Coffee R Us")).toBeInTheDocument();
+    expect(await screen.findByText("Rift Valley Roasters")).toBeInTheDocument();
     expect(
-      screen.getByText("The go to store for your coffee needs")
+      screen.getByText("Bold, bright Kenyan coffee from farm to cup.")
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("link", { name: "Shop" }));
-    expect(await screen.findByText("Vanilla Bean")).toBeInTheDocument();
+    expect(await screen.findByText("Nyeri Peaberry")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("link", { name: "Admin Portal" }));
     expect(await screen.findByText("Add New Coffee")).toBeInTheDocument();
@@ -37,26 +37,26 @@ describe("Coffee R Us Storefront", () => {
     expect(cards).toHaveLength(3);
 
     fireEvent.change(screen.getByPlaceholderText("Search"), {
-      target: { value: "vanilla" },
+      target: { value: "peaberry" },
     });
     expect(screen.getAllByTestId("coffee-card")).toHaveLength(1);
-    expect(screen.getByText("Vanilla Bean")).toBeInTheDocument();
+    expect(screen.getByText("Nyeri Peaberry")).toBeInTheDocument();
 
     fireEvent.change(screen.getByPlaceholderText("Search"), {
       target: { value: "" },
     });
-    fireEvent.click(screen.getByLabelText("Kenya"));
+    fireEvent.click(screen.getByLabelText("Kiambu"));
     expect(screen.getAllByTestId("coffee-card")).toHaveLength(1);
-    expect(screen.getByText("Nyeri Peaberry")).toBeInTheDocument();
+    expect(screen.getByText("Kiambu Estate Reserve")).toBeInTheDocument();
   });
 
   test("navigates to individual coffee detail route", async () => {
     setupFetchMock();
     renderApp(["/shop/2"]);
 
-    expect(await screen.findByText("House Blend")).toBeInTheDocument();
-    expect(screen.getByText("Origin: Vietnam")).toBeInTheDocument();
-    expect(screen.getByText("Ksh 12.00")).toBeInTheDocument();
+    expect(await screen.findByText("Kirinyaga AA")).toBeInTheDocument();
+    expect(screen.getByText("Origin: Kirinyaga")).toBeInTheDocument();
+    expect(screen.getByText("Ksh 1650.00")).toBeInTheDocument();
   });
 });
 
@@ -72,22 +72,22 @@ describe("Admin Portal CRUD", () => {
     expect(screen.getByText("Coffee name is required.")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Coffee Name"), {
-      target: { value: "Mocha Gold" },
+      target: { value: "Murang'a Highland" },
     });
     fireEvent.change(screen.getByLabelText("Description"), {
-      target: { value: "Dark Roast, chocolate notes" },
+      target: { value: "Medium-Dark Roast, rich chocolate and spice" },
     });
     fireEvent.change(screen.getByLabelText("Origin"), {
-      target: { value: "Ethiopia" },
+      target: { value: "Murang'a" },
     });
     fireEvent.change(screen.getByLabelText("Price"), {
-      target: { value: "13.50" },
+      target: { value: "1350" },
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
     await waitFor(() => {
-      expect(screen.getByText("Mocha Gold")).toBeInTheDocument();
+      expect(screen.getByText("Murang'a Highland")).toBeInTheDocument();
     });
     expect(global.fetch).toHaveBeenCalledWith(
       "http://localhost:6001/coffee",
@@ -106,12 +106,12 @@ describe("Admin Portal CRUD", () => {
     const editButtons = screen.getAllByRole("button", { name: "Edit" });
     fireEvent.click(editButtons[0]);
 
-    const priceInput = screen.getByLabelText("Edit price for Vanilla Bean");
-    fireEvent.change(priceInput, { target: { value: "11.50" } });
+    const priceInput = screen.getByLabelText("Edit price for Nyeri Peaberry");
+    fireEvent.change(priceInput, { target: { value: "1550" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => {
-      expect(screen.getByText("Colombia — Ksh 11.50")).toBeInTheDocument();
+      expect(screen.getByText("Nyeri — Ksh 1550.00")).toBeInTheDocument();
     });
 
     // Delete first item

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import seedData from "../../db.json";
 
 const BASE_URL = "http://localhost:6001";
-const STORAGE_KEY = "coffee_r_us_data";
+const STORAGE_KEY = "rift_valley_roasters_data";
 
 function getLocalCoffees() {
   try {

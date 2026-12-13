@@ -5,33 +5,33 @@ import "@testing-library/jest-dom/vitest";
 export const mockStoreInfo = [
   {
     id: "1",
-    name: "Coffee R Us",
-    description: "The go to store for your coffee needs",
-    phone_number: "555-5555",
+    name: "Rift Valley Roasters",
+    description: "Bold, bright Kenyan coffee from farm to cup.",
+    phone_number: "0713982010",
   },
 ];
 
 export const mockCoffees = [
   {
     id: "1",
-    name: "Vanilla Bean",
-    description: "Medium Roast, nutty flavor",
-    origin: "Colombia",
-    price: 10.0,
+    name: "Nyeri Peaberry",
+    description: "Medium Roast, bright blackcurrant and berry finish",
+    origin: "Nyeri",
+    price: 1500.0,
   },
   {
     id: "2",
-    name: "House Blend",
-    description: "Dark Roast, rich flavor",
-    origin: "Vietnam",
-    price: 12.0,
+    name: "Kirinyaga AA",
+    description: "Light-Medium Roast, sweet citrus and floral notes",
+    origin: "Kirinyaga",
+    price: 1650.0,
   },
   {
     id: "3",
-    name: "Nyeri Peaberry",
-    description: "Medium Roast, bright berry finish",
-    origin: "Kenya",
-    price: 15.0,
+    name: "Kiambu Estate Reserve",
+    description: "Medium Roast, smooth caramel and cocoa body",
+    origin: "Kiambu",
+    price: 1400.0,
   },
 ];
 
